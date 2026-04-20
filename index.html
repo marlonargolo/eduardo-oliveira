@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Eduardo Oliveira | Corretor · Despachante · Perito</title>
+  <meta name="description" content="Corretor de Imóveis, Perito Judicial, Despachante DETRAN, Consultoria de Veículos e INSS. Marechal Rondon."/>
+
+  <!-- ════════════════════════════════════
+       FACEBOOK PIXEL
+       Substitua  SEU_PIXEL_ID  pelo seu ID
+       ════════════════════════════════════ -->
+  <script>
+    !function(f,b,e,v,n,t,s){
+      if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)
+    }(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1431398624883628');
+    fbq('track', 'PageView');
+
+    function trackWA()      { fbq('track','Lead',        {content_name:'WhatsApp'}); }
+    function trackService(n){ fbq('track','ViewContent', {content_name:n}); }
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=1431398624883628&ev=PageView&noscript=1"/>
+  </noscript>
+  <!-- FIM DO PIXEL ═══════════════════════ -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root{
+      --gold:#c9a84c; --gold-lt:#e8c96a; --gold-dim:rgba(201,168,76,.13);
+      --navy:#0d1b3e; --dark:#07101f; --card:#0f1d38;
+      --white:#f4efe4; --muted:#8a96ad; --r:8px;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Barlow',sans-serif;background:var(--dark);color:var(--white);overflow-x:hidden}
+
+    /* NAV */
+    nav{
+      position:fixed;top:0;left:0;right:0;z-index:100;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:.9rem 5vw;
+      background:rgba(7,16,31,.88);backdrop-filter:blur(14px);
+      border-bottom:1px solid rgba(201,168,76,.14);
+    }
+    .logo{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--white)}
+    .logo span{color:var(--gold)}
+    .nav-links{display:flex;gap:1.8rem;list-style:none}
+    .nav-links a{color:var(--muted);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:color .2s}
+    .nav-links a:hover{color:var(--gold)}
+    .nav-btn{
+      background:var(--gold);color:var(--dark);font-weight:700;font-size:.78rem;
+      letter-spacing:.08em;text-transform:uppercase;padding:.55rem 1.4rem;
+      border-radius:4px;text-decoration:none;transition:opacity .2s;
+    }
+    .nav-btn:hover{opacity:.85}
+    @media(max-width:660px){.nav-links{display:none}}
+
+    /* HERO */
+    .hero{
+      min-height:100vh;display:flex;flex-direction:column;
+      align-items:center;justify-content:center;
+      text-align:center;padding:8rem 2rem 5rem;position:relative;overflow:hidden;
+      background:
+        linear-gradient(165deg,rgba(7,16,31,.9) 0%,rgba(13,27,62,.7) 55%,rgba(7,16,31,.96) 100%),
+        url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1600&q=80') center/cover no-repeat;
+    }
+    .hero::after{
+      content:'';position:absolute;bottom:0;left:0;right:0;height:130px;
+      background:linear-gradient(transparent,var(--dark));pointer-events:none;
+    }
+    .pill{
+      display:inline-flex;align-items:center;gap:.5rem;
+      border:1px solid var(--gold);border-radius:50px;
+      padding:.36rem 1.1rem;margin-bottom:1.6rem;
+      font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
+      animation:up .7s ease both;
+    }
+    .hero h1{
+      font-family:'Playfair Display',serif;
+      font-size:clamp(3.2rem,10vw,7.5rem);font-weight:900;line-height:.92;
+      letter-spacing:-.02em;animation:up .7s .1s ease both;
+    }
+    .hero h1 em{color:var(--gold);font-style:normal}
+    .hero-sub{
+      margin-top:1.5rem;color:var(--muted);
+      font-size:clamp(.82rem,2vw,.98rem);font-weight:300;
+      letter-spacing:.15em;text-transform:uppercase;line-height:1.8;
+      animation:up .7s .2s ease both;
+    }
+    .hero-sub strong{color:var(--white);font-weight:500}
+    .bar{width:50px;height:2px;background:var(--gold);margin:2rem auto;animation:up .7s .3s ease both}
+    .hero-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;animation:up .7s .4s ease both}
+
+    .btn{
+      display:inline-flex;align-items:center;gap:.5rem;
+      padding:.9rem 2rem;border-radius:5px;font-size:.86rem;font-weight:600;
+      letter-spacing:.07em;text-transform:uppercase;text-decoration:none;
+      transition:transform .2s,box-shadow .2s;cursor:pointer;
+    }
+    .btn:hover{transform:translateY(-3px)}
+    .btn-gold{background:var(--gold);color:var(--dark)}
+    .btn-gold:hover{box-shadow:0 10px 35px rgba(201,168,76,.45)}
+    .btn-ghost{border:1px solid rgba(244,239,228,.25);color:var(--white);background:transparent}
+    .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+    /* STATS */
+    .stats{
+      display:flex;justify-content:center;flex-wrap:wrap;
+      border-top:1px solid rgba(201,168,76,.1);
+      border-bottom:1px solid rgba(201,168,76,.1);
+      background:rgba(13,27,62,.3);
+    }
+    .stat{flex:1 1 150px;text-align:center;padding:2rem 1.5rem;border-right:1px solid rgba(201,168,76,.1)}
+    .stat:last-child{border-right:none}
+    .stat-n{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:var(--gold);line-height:1}
+    .stat-l{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-top:.5rem}
+
+    /* SECTION */
+    section{padding:6rem 5vw}
+    .stag{font-size:.67rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem;display:block}
+    .stitle{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,5vw,3rem);font-weight:700;line-height:1.1;margin-bottom:.9rem}
+    .stitle span{color:var(--gold)}
+    .ssub{color:var(--muted);font-size:.93rem;max-width:530px;line-height:1.8}
+
+    /* SERVICES */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:1.4rem;margin-top:3.5rem}
+    .card{
+      background:var(--card);border:1px solid rgba(201,168,76,.12);
+      border-radius:var(--r);padding:1.8rem 1.6rem;
+      transition:transform .25s,border-color .25s,box-shadow .25s;cursor:default;
+    }
+    .card:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 12px 40px rgba(201,168,76,.1)}
+    .card-ico{font-size:1.9rem;margin-bottom:1rem;display:block}
+    .card-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;margin-bottom:.7rem}
+    .card ul{list-style:none}
+    .card li{
+      font-size:.83rem;color:var(--muted);padding:.32rem 0;
+      border-bottom:1px solid rgba(255,255,255,.05);
+      display:flex;align-items:flex-start;gap:.5rem;line-height:1.4;
+    }
+    .card li::before{content:'✓';color:var(--gold);flex-shrink:0;margin-top:.05rem}
+    .card li:last-child{border-bottom:none}
+
+    /* ABOUT */
+    .about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+    @media(max-width:750px){.about-wrap{grid-template-columns:1fr;gap:2.5rem}}
+    .img-wrap{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5}
+    .img-wrap img{width:100%;height:100%;object-fit:cover;filter:brightness(.88)}
+    .img-wrap::before{
+      content:'';position:absolute;inset:0;
+      background:linear-gradient(135deg,transparent 60%,rgba(201,168,76,.28));z-index:1;
+    }
+    .img-quote{
+      position:absolute;bottom:1.4rem;left:1.4rem;right:1.4rem;
+      background:rgba(7,16,31,.82);backdrop-filter:blur(10px);
+      border-left:3px solid var(--gold);padding:.9rem 1.1rem;border-radius:4px;z-index:2;
+      font-style:italic;font-size:.86rem;color:var(--white);
+    }
+    .bullets{margin-top:2rem;display:flex;flex-direction:column;gap:.75rem}
+    .bullet{
+      display:flex;align-items:center;gap:1rem;
+      background:var(--gold-dim);border-left:2px solid var(--gold);
+      padding:.8rem 1.1rem;border-radius:4px;font-size:.86rem;
+    }
+
+    /* CTA BAND */
+    .cta-band{
+      background:
+        linear-gradient(135deg,rgba(13,27,62,.96),rgba(7,16,31,.96)),
+        url('https://images.unsplash.com/photo-1560185127-6a8a71b7be6c?w=1200&q=60') center/cover;
+      text-align:center;padding:6rem 2rem;
+      border-top:1px solid rgba(201,168,76,.14);
+      border-bottom:1px solid rgba(201,168,76,.14);
+    }
+    .cta-band h2{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,5vw,3.3rem);font-weight:900;margin-bottom:1rem}
+    .cta-band p{color:var(--muted);font-size:.96rem;margin-bottom:2.4rem}
+
+    /* CONTACT */
+    .cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.3rem;margin-top:2.8rem}
+    .ccard{
+      background:var(--card);border:1px solid rgba(201,168,76,.12);
+      border-radius:var(--r);padding:1.8rem 1.4rem;
+      text-align:center;text-decoration:none;color:var(--white);
+      transition:transform .25s,border-color .25s;
+      display:flex;flex-direction:column;align-items:center;gap:.7rem;
+    }
+    .ccard:hover{transform:translateY(-4px);border-color:var(--gold)}
+    .cico{font-size:1.9rem}
+    .clabel{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+    .cval{font-size:.96rem;font-weight:600}
+
+    /* FOOTER */
+    footer{
+      background:rgba(7,16,31,.96);border-top:1px solid rgba(201,168,76,.1);
+      text-align:center;padding:2.2rem 1rem;
+      font-size:.76rem;color:var(--muted);letter-spacing:.04em;line-height:1.9;
+    }
+    footer strong{color:var(--gold)}
+
+    /* WA FLOAT */
+    .wa{
+      position:fixed;bottom:1.8rem;right:1.8rem;z-index:200;
+      width:58px;height:58px;border-radius:50%;
+      background:#25d366;display:flex;align-items:center;justify-content:center;
+      font-size:1.6rem;text-decoration:none;
+      box-shadow:0 6px 24px rgba(37,211,102,.45);
+      animation:pulse 2.5s infinite;
+    }
+
+    /* ANIMATIONS */
+    @keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes pulse{
+      0%,100%{box-shadow:0 6px 24px rgba(37,211,102,.45)}
+      50%{box-shadow:0 6px 40px rgba(37,211,102,.75)}
+    }
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.on{opacity:1;transform:none}
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Eduardo <span>Oliveira</span></div>
+  <ul class="nav-links">
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <a class="nav-btn" href="https://wa.me/5571993120317" target="_blank" rel="noopener" onclick="trackWA()">Falar agora</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="pill">⭐ Marechal Rondon · Bahia</div>
+  <h1>Eduardo<br><em>Oliveira</em></h1>
+  <p class="hero-sub">
+    <strong>Corretor de Imóveis</strong> · Perito Judicial<br>
+    <strong>Despachante DETRAN</strong> · Veículos · INSS
+  </p>
+  <div class="bar"></div>
+  <div class="hero-btns">
+    <a class="btn btn-gold" href="https://wa.me/5571993120317" target="_blank" rel="noopener" onclick="trackWA()">
+      📲 WhatsApp Agora
+    </a>
+    <a class="btn btn-ghost" href="#servicos">Ver Serviços ↓</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="stat-n">5+</div><div class="stat-l">Anos de experiência</div></div>
+  <div class="stat"><div class="stat-n">500+</div><div class="stat-l">Clientes atendidos</div></div>
+  <div class="stat"><div class="stat-n">5</div><div class="stat-l">Áreas de atuação</div></div>
+  <div class="stat"><div class="stat-n">100%</div><div class="stat-l">Comprometimento</div></div>
+</div>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="reveal">
+    <span class="stag">O que fazemos por você</span>
+    <h2 class="stitle">Nossos <span>Serviços</span></h2>
+    <p class="ssub">Soluções completas em imóveis, veículos, documentação e benefícios — tudo em um só lugar.</p>
+  </div>
+  <div class="grid">
+    <div class="card reveal" onclick="trackService('Imóveis')">
+      <span class="card-ico">🏠</span>
+      <div class="card-title">Serviços Imobiliários</div>
+      <ul>
+        <li>Intermediação de compra e venda de imóveis</li>
+        <li>Transferência de escritura pública</li>
+        <li>Regularização e lançamento de IPTU</li>
+        <li>Imóveis novos e usados</li>
+      </ul>
+    </div>
+    <div class="card reveal" onclick="trackService('Judicial')">
+      <span class="card-ico">⚖️</span>
+      <div class="card-title">Serviços Judiciais</div>
+      <ul>
+        <li>Perícia e assistência técnica para processos judiciais</li>
+        <li>Processos administrativos</li>
+      </ul>
+    </div>
+    <div class="card reveal" onclick="trackService('INSS')">
+      <span class="card-ico">🛡️</span>
+      <div class="card-title">Previdenciários · INSS</div>
+      <ul>
+        <li>Consultoria em processos do INSS</li>
+        <li>Aposentadoria por invalidez e rural</li>
+        <li>Pensão por morte</li>
+        <li>BPC / LOAS</li>
+      </ul>
+    </div>
+    <div class="card reveal" onclick="trackService('Veículos')">
+      <span class="card-ico">🚗</span>
+      <div class="card-title">Consultoria de Veículos</div>
+      <ul>
+        <li>Transferência de veículo</li>
+        <li>Segunda via de DUT</li>
+      </ul>
+    </div>
+    <div class="card reveal" onclick="trackService('Habilitação')">
+      <span class="card-ico">🪪</span>
+      <div class="card-title">Habilitação · CNH Brasil</div>
+      <ul>
+        <li>Regularização de documentação de veículo apreendido</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre" style="background:rgba(13,27,62,.22)">
+  <div class="about-wrap">
+    <div class="img-wrap reveal">
+      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80" alt="Eduardo Oliveira"/>
+      <div class="img-quote">"Seu imóvel, seu veículo, seu benefício — com segurança e agilidade."</div>
+    </div>
+    <div class="reveal">
+      <span class="stag">Quem sou eu</span>
+      <h2 class="stitle">Eduardo <span>Oliveira</span></h2>
+      <p class="ssub" style="max-width:100%">
+        Profissional com experiência em corretagem de imóveis, perícia judicial, despachante
+        DETRAN e consultoria previdenciária. Atuo com seriedade, transparência e agilidade
+        para resolver sua situação do começo ao fim.
+      </p>
+      <div class="bullets">
+        <div class="bullet">🏆 CRECI ativo — Corretor habilitado</div>
+        <div class="bullet">📍 Rua Vicente Celestino · Shopping Marechal Rondon</div>
+        <div class="bullet">📱 Atendimento presencial e online</div>
+        <div class="bullet">✝️ Seguindo com Deus em cada negócio</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band reveal">
+  <h2>Precisa resolver algo <span style="color:var(--gold)">agora?</span></h2>
+  <p>Fale direto pelo WhatsApp — resposta rápida, sem enrolação.</p>
+  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+    <a class="btn btn-gold" href="https://wa.me/5571993120317" target="_blank" rel="noopener" onclick="trackWA()">
+      📲 (71) 99312-0317
+    </a>
+    <a class="btn btn-ghost" href="https://www.instagram.com/eduhoracomdeus" target="_blank" rel="noopener">
+      📸 @eduhoracomdeus
+    </a>
+  </div>
+</div>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="reveal" style="text-align:center">
+    <span class="stag">Fale comigo</span>
+    <h2 class="stitle">Entre em <span>Contato</span></h2>
+  </div>
+  <div class="cgrid">
+    <a class="ccard reveal" href="https://wa.me/5571993120317" target="_blank" rel="noopener" onclick="trackWA()">
+      <div class="cico">💬</div>
+      <div class="clabel">WhatsApp</div>
+      <div class="cval">(71) 99312-0317</div>
+    </a>
+    <a class="ccard reveal" href="mailto:eedu2344@gmail.com">
+      <div class="cico">✉️</div>
+      <div class="clabel">E-mail</div>
+      <div class="cval">eedu2344@gmail.com</div>
+    </a>
+    <a class="ccard reveal" href="https://www.instagram.com/eduhoracomdeus" target="_blank" rel="noopener">
+      <div class="cico">📸</div>
+      <div class="clabel">Instagram</div>
+      <div class="cval">@eduhoracomdeus</div>
+    </a>
+    <div class="ccard reveal" style="cursor:default">
+      <div class="cico">📍</div>
+      <div class="clabel">Endereço</div>
+      <div class="cval" style="font-size:.85rem;line-height:1.5;text-align:center">
+        Rua Vicente Celestino<br>Shopping Marechal Rondon
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  © 2025 <strong>Eduardo Oliveira</strong> · Todos os direitos reservados<br>
+  Corretor de Imóveis · Perito Judicial · Despachante DETRAN · INSS<br>
+  <a href="https://www.instagram.com/eduhoracomdeus" target="_blank" rel="noopener"
+     style="color:var(--gold);text-decoration:none">@eduhoracomdeus</a>
+</footer>
+
+<!-- WA FLOAT -->
+<a class="wa" href="https://wa.me/5571993120317" target="_blank" rel="noopener"
+   onclick="trackWA()" title="WhatsApp">📲</a>
+
+<script>
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
